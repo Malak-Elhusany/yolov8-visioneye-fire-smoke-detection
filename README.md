@@ -2,45 +2,49 @@
 Computer vision project using YOLOv8 for VisionEye object mapping and custom fire/smoke detection on the Neural Ocean dataset.
 # 🚀 YOLOv8 VisionEye Mapping & Custom Fire/Smoke Detection
 
-An end-to-end Computer Vision suite built using **Ultralytics YOLOv8**, **OpenCV**, and **Roboflow** in Google Colab. This project integrates real-time video analytics, object counting, viewpoint-based spatial mapping (`VisionEye`), and custom object detection trained on fire and smoke images.
+An end-to-end Computer Vision suite built using **Ultralytics YOLOv8**, **OpenCV**, and **Roboflow** in Google Colab. The project covers the full assignment pipeline across four subtasks—from initial setup and detection workflow to traffic counting, spatial mapping (`VisionEye`), and custom fire/smoke detection.
 
 ---
 
 ## 📌 Project Overview & Subtasks
 
-### 1️⃣ Traffic & Video Object Counting (`Subtask 2`)
-- **Objective:** Track and count vehicles and objects moving across designated region lines in real-time video feeds.
-- **Tech Stack & Pipeline:** Utilizes YOLOv8 tracking modules paired with OpenCV drawing tools to log directional crossings and generate annotated video outputs (`counted_output.mp4`).
+### 1️⃣ Initial Setup & Baseline YOLOv8 Workflow (`Subtask 1`)
+- **Objective:** Prepare the Google Colab environment, configure Ultralytics YOLOv8 dependencies, and establish the foundational object detection workflow used across the assignment.
+- **Pipeline:** Environment setup, library imports, and baseline YOLOv8 inference setup inside `Yolo_assignment.ipynb`.
 
-### 2️⃣ VisionEye Spatial Mapping (`Subtask 3`)
-- **Objective:** Map target class detections (`person`, `car`, `motorcycle`, `bicycle`) relative to a fixed visual reference anchor (`vision_point`).
-- **Tech Stack & Pipeline:** Computes real-time pixel distances and visual vectors from object centroids to the reference point, rendering mapped trajectory streams (`visioneye_output.mp4`).
+### 2️⃣ Traffic & Video Object Counting (`Subtask 2`)
+- **Objective:** Track and count objects moving across designated lines in video feeds.
+- **Pipeline:** Uses YOLOv8 tracking and OpenCV annotations to log counts across frames and export the processed video (`counted_output.mp4`).
 
-### 3️⃣ Custom Fire & Smoke Detection (`Subtask 4`)
-- **Objective:** Train a specialized detection model to identify `fire` and `smoke` hazards in real-world scenarios using the **Neural Ocean** dataset (`v3`).
-- **Training Strategy:**
+### 3️⃣ VisionEye Spatial Mapping (`Subtask 3`)
+- **Objective:** Map detected target classes (`person`, `car`, `motorcycle`, `bicycle`) relative to a visual reference anchor (`vision_point`).
+- **Pipeline:** Evaluates spatial relationships relative to the reference point and generates the mapped output video (`visioneye_output.mp4`).
+
+### 4️⃣ Custom Fire & Smoke Detection (`Subtask 4`)
+- **Objective:** Train and evaluate a custom YOLOv8 model for detecting `fire` and `smoke` hazards on the **Neural Ocean** dataset (`v3`).
+- **Training Configuration & Results:**
   - **Base Model:** `yolov8s.pt`
-  - **Image Resolution:** 640x640
-  - **Optimizer:** `SGD` (Learning rate: `0.01`)
-  - **Early Stopping:** Configured with `patience=4`, stopping cleanly at **Epoch 5** with `mAP50 ≈ 0.492`.
-  - **Weights Exported:** Checkpoints saved as `best.pt` (optimal validation metric) and `last.pt` (final epoch).
-- **Inference & Generalization:** Tested `best.pt` with confidence threshold `conf=0.25` on unseen test images, successfully isolating active fire zones while maintaining zero false positives on non-fire control samples.
+  - **Image Size:** `640`
+  - **Optimizer & Learning Rate:** `SGD` (`lr0=0.01`)
+  - **Early Stopping:** `patience=4` (stopped cleanly at **Epoch 5** with `mAP50 ≈ 0.492`)
+  - **Saved Weights:** `best.pt` and `last.pt` under `/content/runs/detect/neural_ocean_exp-2/weights/`
+- **Inference & Testing:** Verified `best.pt` (`conf=0.25`) on unseen images, accurately highlighting fire regions while avoiding false detections on unrelated/non-fire images.
 
 ---
 
-## 🛠️ Tech Stack & Dependencies
+## 🛠️ Tech Stack
 
-- **Framework:** Ultralytics YOLOv8
-- **Core Language:** Python 3.x
-- **Computer Vision:** OpenCV (`cv2`), Pillow (`PIL`)
-- **Dataset Management:** Roboflow API
-- **Environment:** Google Colab GPU Accelerated Runtime
+- **Python**
+- **Ultralytics YOLOv8** (`ultralytics`)
+- **OpenCV** (`cv2`) & **Pillow** (`PIL`)
+- **Roboflow** (`roboflow`)
+- **Google Colab**
 
 ---
 
-## 📂 Repository Structure
+## 📂 Repository Contents
 
 ```text
 .
-├── Yolo_assignment.ipynb                   # Complete execution notebook covering all 4 subtasks
-├── README.md                               # Project documentation & summary
+├── Yolo_assignment.ipynb                   # Complete Google Colab notebook for all 4 subtasks
+└── README.md                               # Project documentation and overview
